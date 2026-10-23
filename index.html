@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-section{padding:110px 0;content-visibility:auto;contain-intrinsic-size:auto 700px}
+section{padding:110px 0}
 .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
 h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:16ch}
 .lead{color:var(--muted);max-width:56ch;margin-top:16px}
@@ -66,12 +66,12 @@ header.hide{transform:translateY(-100%)}
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative;content-visibility:visible}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;animation:float 14s ease-in-out infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none}
 .orb.a{width:340px;height:340px;background:var(--accent2);top:12%;right:6%}
 .orb.b{width:260px;height:260px;background:var(--accent);bottom:8%;left:-4%;animation-delay:-6s;opacity:.18}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,40px) scale(1.12)}}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px;font-size:.82rem;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 h1{font-size:clamp(2.8rem,9vw,7rem);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:26px 0 24px}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-right:.22em}
@@ -86,12 +86,12 @@ h1 em{font-style:normal;color:var(--accent)}
 .hero-stats b{display:block;font-size:2.1rem;line-height:1;letter-spacing:-.02em}
 .hero-stats small{color:var(--muted);font-size:.82rem}
 .scroll{position:absolute;bottom:26px;right:20px;writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-.scroll::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(var(--accent),transparent);margin:10px auto 0;animation:drip 2s infinite}
+.scroll::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(var(--accent),transparent);margin:10px auto 0}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2);content-visibility:visible}
-.track{display:flex;gap:56px;width:max-content;animation:slide 32s linear infinite}
+.track{display:flex;gap:56px;width:max-content;will-change:transform;animation:slide 32s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .track span{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;display:flex;gap:56px;align-items:center}
 .track span::after{content:"✦";color:var(--accent);font-size:1rem}
@@ -117,9 +117,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .card h3{font-size:1.4rem;letter-spacing:-.02em;margin:10px 0 8px}
 .card p{color:var(--muted);font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips a{font-size:.8rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;transition:background .2s,color .2s,border-color .2s,transform .25s var(--ease)}
-.chips a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:translateY(-2px)}
-.chips a::after{content:" ↗";opacity:.55}
+.chips span{font-size:.8rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);cursor:default}
 
 /* timeline */
 .tl{margin-top:52px;border-left:1px solid var(--line);padding-left:34px;display:grid;gap:44px}
@@ -253,8 +251,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section id="work">
     <div class="wrap">
       <p class="eyebrow rv">Selected work</p>
-      <h2 class="rv">Live sites across 10+ industries.</h2>
-      <p class="lead rv">Tap any name to open the live website.</p>
+      <h2 class="rv">Work across 10+ industries.</h2>
+      <p class="lead rv">A look at the kinds of websites I've built for clients.</p>
       <div class="grid" id="grid"></div>
     </div>
   </section>
@@ -378,7 +376,7 @@ var grid=$("#grid");
 var html="";
 work.forEach(function(w,i){
   html+='<article class="card rv" style="--d:'+((i%3)*.08)+'s"><span class="num">'+String(i+1).padStart(2,"0")+'</span><h3>'+w[0]+'</h3><p>'+w[1]+'</p><div class="chips">'+
-  w[2].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+'</a>'}).join("")+'</div></article>';
+  w[2].map(function(l){return '<span>'+l[0]+'</span>'}).join("")+'</div></article>';
 });
 grid.innerHTML=html;
 
@@ -404,12 +402,7 @@ $("#track").innerHTML=t+t;
 
 /* ---------- role rotator ---------- */
 (function(){
-  var roles=["WordPress & Shopify","React & Next.js","Figma → Pixel-perfect code","Fast, responsive websites"],i=0,el=$("#role");
-  if(reduce)return;
-  setInterval(function(){
-    el.classList.add("out");
-    setTimeout(function(){i=(i+1)%roles.length;el.textContent=roles[i];el.classList.remove("out")},350);
-  },2600);
+  $("#role").textContent="WordPress, Shopify & React";
 })();
 
 /* ---------- reveal + counters (lazy, observer-driven) ---------- */
@@ -438,13 +431,17 @@ var cio=new IntersectionObserver(function(es){
 $$(".hero-stats [data-count]").forEach(function(el){cio.observe(el)});
 
 /* ---------- scroll: progress bar, header hide, glow ---------- */
-var bar=$("#bar"),head=$("#top"),lastY=0,tick=false;
+var bar=$("#bar"),head=$("#top"),lastY=0,tick=false,half=0;
+addEventListener("resize",function(){half=0});
 function onScroll(){
   var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform="scaleX("+(h>0?y/h:0)+")";
   head.classList.toggle("scrolled",y>20);
-  head.classList.toggle("hide",y>lastY&&y>400&&!$("#links").classList.contains("open"));
-  lastY=y;tick=false;
+  var d=y-lastY;
+  if(y<120||$("#links").classList.contains("open")){head.classList.remove("hide");lastY=y}
+  else if(d>10){head.classList.add("hide");lastY=y}      /* neeche scroll = hide */
+  else if(d<-10){head.classList.remove("hide");lastY=y}  /* upar scroll = show */
+  tick=false;
 }
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();
