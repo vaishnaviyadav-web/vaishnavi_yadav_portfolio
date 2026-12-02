@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaishnavi Yadav — Web Developer</title>
-<meta name="description" content="Vaishnavi Yadav, web developer with 3+ years of experience building fast, responsive websites and custom WordPress plugins with WordPress, Shopify and React.">
+<title>Vaishnavi Yadav — Full Stack Web Developer | React.js, WordPress, PHP</title>
+<meta name="description" content="Vaishnavi Yadav, full stack web developer with 3+ years and 100+ websites delivered. React.js, JavaScript, WordPress, PHP, Node.js, MySQL and Shopify. Based in Bilaspur, India.">
 <meta name="theme-color" content="#0b0b10">
-<meta property="og:title" content="Vaishnavi Yadav — Web Developer">
-<meta property="og:description" content="100+ websites and landing pages. WordPress, Shopify, React, Next.js.">
+<link rel="canonical" href="https://portfolio-vaishnaviyadav.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-vaishnaviyadav.netlify.app/">
+<meta property="og:title" content="Vaishnavi Yadav — Full Stack Web Developer">
+<meta property="og:description" content="100+ websites and web apps. React.js, WordPress, PHP, Node.js and Shopify.">
+<meta property="og:image" content="https://portfolio-vaishnaviyadav.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23b6ff5c'/%3E%3Ctext x='50' y='68' font-size='58' font-weight='700' text-anchor='middle' fill='%230b0b10' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +39,7 @@ section{padding:110px 0}
 .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
 h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:16ch}
 .lead{color:var(--muted);max-width:56ch;margin-top:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* progress + glow */
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:0 50%;transform:scaleX(0);z-index:100}
@@ -106,10 +111,24 @@ h1 em{font-style:normal;color:var(--accent)}
 .fact b{font-size:2.4rem;line-height:1;letter-spacing:-.03em;color:var(--accent);display:block}
 .fact small{color:var(--muted);font-size:.85rem}
 
+/* featured projects */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin-top:52px}
+.fcard{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s}
+.fcard:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fcard .tag{font-size:.78rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.fcard h3{font-size:1.6rem;letter-spacing:-.02em;line-height:1.15}
+.fcard p{color:var(--muted);font-size:.95rem}
+.fcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
+.fcard dt{color:var(--fg);font-weight:500}
+.fcard dd{color:var(--muted)}
+.fcard .cta{margin-top:auto;padding-top:6px}
+.sub{margin-top:90px}
+.sub h3{font-size:clamp(1.6rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.1}
+
 /* work */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:40px}
 .card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:28px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s;will-change:transform}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
 .card:hover::before{opacity:1}
 .card>*{position:relative}
@@ -118,6 +137,9 @@ h1 em{font-style:normal;color:var(--accent)}
 .card p{color:var(--muted);font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:.8rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);cursor:default}
+.chips a{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:color .2s,border-color .2s,transform .25s var(--ease)}
+.chips a::after{content:"↗";font-size:.75em;opacity:.7}
+.chips a:hover{color:var(--fg);border-color:var(--accent);transform:translateY(-2px)}
 
 /* timeline */
 .tl{margin-top:52px;border-left:1px solid var(--line);padding-left:34px;display:grid;gap:44px}
@@ -173,6 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .links a:not(.btn){font-size:1.2rem}
   .scroll,#glow{display:none}
   .hero-stats{gap:28px}
+  .sub{margin-top:64px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -181,6 +204,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .rv{opacity:1;transform:none}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vaishnavi Yadav",
+  "jobTitle": "Full Stack Web Developer",
+  "url": "https://portfolio-vaishnaviyadav.netlify.app/",
+  "email": "mailto:vaishnaviyadav6267@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bilaspur", "addressRegion": "Chhattisgarh", "addressCountry": "IN" },
+  "worksFor": { "@type": "Organization", "name": "Go SEO Digital Pvt. Ltd." },
+  "alumniOf": "Chouksey Engineering College, Bilaspur",
+  "knowsAbout": ["React.js", "JavaScript", "TypeScript", "WordPress", "PHP", "Node.js", "MySQL", "Shopify", "WooCommerce", "REST APIs", "Core Web Vitals"],
+  "sameAs": ["https://www.linkedin.com/in/vaishnavi-yadav18/", "https://github.com/yadavvaishnavi2017"]
+}
+</script>
 </head>
 <body>
 <div id="bar"></div>
@@ -210,16 +248,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="wrap">
       <span class="pill"><i class="dot"></i> Open to new opportunities</span>
       <h1 aria-label="I build websites people remember." id="title">I build websites people <em>remember.</em></h1>
-      <p class="role">Web Developer &nbsp;→&nbsp; <span id="role">WordPress &amp; Shopify</span></p>
+      <p class="role">Full Stack Web Developer &nbsp;→&nbsp; <span id="role">React.js, WordPress, PHP &amp; Shopify</span></p>
       <div class="cta">
         <a href="#work" class="btn primary mag">View my work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-        <a href="https://drive.google.com/file/d/1EotXJdJu7GdOq0Tmo5MB3IeonYDCa09I/view?usp=sharing" target="_blank" rel="noopener" class="btn mag">Download resume</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="/Vaishnavi_Yadav_Resume.pdf" target="_blank" rel="noopener" class="btn mag">Download resume</a>
+        <a href="https://github.com/yadavvaishnavi2017" target="_blank" rel="noopener" class="btn mag">GitHub ↗</a>
       </div>
       <div class="hero-stats">
-        <div><b data-count="3" data-suffix="+">0</b><small>Years experience</small></div>
-        <div><b data-count="100" data-suffix="+">0</b><small>Sites &amp; landing pages</small></div>
-        <div><b data-count="95" data-suffix="%+">0</b><small>Design accuracy</small></div>
+        <div><b data-count="3" data-suffix="+">3+</b><small>Years experience</small></div>
+        <div><b data-count="100" data-suffix="+">100+</b><small>Sites &amp; landing pages</small></div>
+        <div><b data-count="95" data-suffix="%+">95%+</b><small>Design accuracy</small></div>
       </div>
     </div>
     <div class="scroll">Scroll</div>
@@ -235,14 +274,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="rv">
         <p class="eyebrow">About</p>
         <h2>Clean code. Fast pages. Pixel-true.</h2>
-        <p>I'm a web developer who turns <strong>Figma and PSD designs into fast, responsive websites</strong> with 95%+ design accuracy. I've shipped 100+ projects with WordPress, Shopify, Wix and custom code, across food, education, eCommerce, real estate, healthcare and more.</p>
-        <p>I care about the details users feel: <strong>mobile layout, page speed, forms, tracking</strong> and APIs that just work. I also use AI tools like Cursor, Copilot and Claude to ship faster without cutting quality.</p>
+        <p>I'm a <strong>full stack web developer</strong> with 3+ years of experience and 100+ websites, web apps and e-commerce stores delivered. I build responsive front ends with React.js, JavaScript (ES6+) and TypeScript, and back ends with PHP, Node.js and MySQL. I turn <strong>Figma and PSD designs into pixel-perfect pages</strong> with 95%+ design accuracy for clients in food, education, e-commerce, real estate, healthcare and more.</p>
+        <p>I care about the details users feel: <strong>fast pages, solid mobile layouts, clean REST API integrations</strong>, and tracking that actually measures results. I build custom WordPress themes and plugins, set up Shopify and WooCommerce stores, and improve Core Web Vitals and page speed. I use AI tools like Cursor, GitHub Copilot and Claude to ship faster, and I review every line before it goes live.</p>
       </div>
       <div class="facts rv" style="--d:.15s">
-        <div class="fact"><b data-count="90" data-suffix="+">0</b><small>Sites at Go SEO Digital</small></div>
-        <div class="fact"><b data-count="30" data-suffix="+">0</b><small>REST APIs integrated</small></div>
-        <div class="fact"><b data-count="25" data-suffix="%">0</b><small>UX &amp; responsiveness gain</small></div>
-        <div class="fact"><b data-count="20" data-suffix="%">0</b><small>Faster dev with AI tools</small></div>
+        <div class="fact"><b data-count="90" data-suffix="+">90+</b><small>Sites at Go SEO Digital</small></div>
+        <div class="fact"><b data-count="30" data-suffix="+">30+</b><small>REST APIs integrated</small></div>
+        <div class="fact"><b data-count="25" data-suffix="%">25%</b><small>UI &amp; mobile usability gain</small></div>
+        <div class="fact"><b data-count="20" data-suffix="%">20%</b><small>Faster dev with AI tools</small></div>
       </div>
     </div>
   </section>
@@ -250,9 +289,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <!-- WORK -->
   <section id="work">
     <div class="wrap">
-      <p class="eyebrow rv">Selected work</p>
-      <h2 class="rv">Work across 10+ industries.</h2>
-      <p class="lead rv">A look at the kinds of websites I've built for clients.</p>
+      <p class="eyebrow rv">Featured projects</p>
+      <h2 class="rv">Builds I'm proud of.</h2>
+      <p class="lead rv">A closer look at how I work, from e-commerce to hand-coded front ends.</p>
+
+      <div class="feat">
+        <article class="fcard rv">
+          <span class="tag">E-commerce · Food &amp; Snacks</span>
+          <h3>Gud Grain</h3>
+          <p>Shopify store for an Indian healthy-snack brand selling flavoured makhana, millet cookies and macaroni.</p>
+          <dl>
+            <dt>Stack</dt><dd>Shopify (Liquid), theme customization, responsive design</dd>
+            <dt>Features</dt><dd>Collections, combo builder, cart drawer, prepaid-order discount, customer accounts, order tracking</dd>
+          </dl>
+          <div class="cta">
+            <a class="btn primary mag" href="https://gudgrain.com/" target="_blank" rel="noopener">View live ↗</a>
+          </div>
+        </article>
+
+        <article class="fcard rv" style="--d:.08s">
+          <span class="tag">Personal · Front end</span>
+          <h3>This portfolio</h3>
+          <p>Hand-coded in a single file with no framework, built to load fast and work on every screen size.</p>
+          <dl>
+            <dt>Stack</dt><dd>HTML5, CSS3, vanilla JavaScript, Netlify</dd>
+            <dt>Features</dt><dd>Dark/light theme, scroll-reveal animations, animated counters, reduced-motion support, SEO schema</dd>
+          </dl>
+          <div class="cta">
+            <a class="btn mag" href="https://github.com/yadavvaishnavi2017" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          </div>
+        </article>
+
+        <!--
+          ADD MORE FEATURED PROJECTS: copy one <article class="fcard rv"> block above.
+          Suggested: one WordPress build (custom theme/plugin) and one React.js or PHP/Node.js project.
+          Fill in: tag, name, one-line description, Stack, Features (and a "Result" row only if you have a real number),
+          and the live link. Keep it to 3–4 featured projects.
+        -->
+      </div>
+
+      <div class="sub">
+        <p class="eyebrow rv">Client work</p>
+        <h3 class="rv">Work across 10+ industries.</h3>
+        <p class="lead rv">Websites I've built for clients. Click any name to visit the live site.</p>
+      </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
@@ -268,12 +348,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <h3>Web Developer</h3>
           <div class="co">Go SEO Digital Pvt. Ltd.</div>
           <ul>
-            <li>Built <strong>90+ responsive, mobile-first</strong> websites and landing pages with HTML5, CSS3, JavaScript, Bootstrap, Shopify and Wix.</li>
-            <li>Converted Figma and PSD designs to pages with <strong>95%+ accuracy</strong>.</li>
-            <li>Improved cross-browser support and speed using Chrome DevTools and Lighthouse.</li>
-            <li>Integrated <strong>REST APIs</strong>, forms and tracking (GA4, Meta Pixel, GTM).</li>
-            <li>Built PHP / Node.js + MySQL features: forms, CRUD, queries.</li>
-            <li>Cut development time by <strong>20%</strong> with AI-assisted coding and debugging.</li>
+            <li>Built <strong>90+ responsive, mobile-first</strong> websites, landing pages and web apps using React.js, JavaScript (ES6+), WordPress, Shopify, HTML5, CSS3 and Bootstrap.</li>
+            <li>Developed custom WordPress themes, plugins and WooCommerce features in PHP and MySQL; customized Shopify themes, improving UI and mobile usability by <strong>25%</strong>.</li>
+            <li>Built backend modules in PHP and Node.js (Express.js) with MySQL: RESTful APIs, form handling and CRUD operations.</li>
+            <li>Converted Figma and PSD designs into reusable, pixel-perfect UI components with <strong>95%+ design accuracy</strong>.</li>
+            <li>Improved mobile PageSpeed and Core Web Vitals (LCP, CLS) through image optimization, lazy loading, caching and removing unused CSS/JS, verified in Lighthouse and GTmetrix.</li>
+            <li>Integrated third-party APIs, CRMs, payment gateways and tracking (GA4, Google Tag Manager, Meta Pixel).</li>
+            <li>Cut development time by <strong>20%</strong> with AI-assisted coding (Claude, Cursor, GitHub Copilot).</li>
           </ul>
         </article>
         <article class="job rv">
@@ -281,15 +362,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <h3>Web Developer</h3>
           <div class="co">First Miner Tech Pvt. Ltd.</div>
           <ul>
-            <li>Developed <strong>15+ responsive</strong> websites and landing pages.</li>
-            <li>Maintained live client sites, including domain, DNS and hosting setup.</li>
-            <li>Created and consumed REST APIs with JSON for frontend integration.</li>
+            <li>Developed <strong>15+ responsive</strong> websites and landing pages using HTML5, CSS3, JavaScript, jQuery and Bootstrap.</li>
+            <li>Created and consumed REST APIs with JSON responses and AJAX for dynamic front-end features.</li>
+            <li>Maintained live client sites, including domain, DNS, SSL and cPanel hosting setup.</li>
           </ul>
         </article>
         <article class="job rv">
           <time>2018 — 2022</time>
           <h3>B.Tech, Computer Science</h3>
-          <div class="co">Chhattisgarh Swami Vivekanand Technical University</div>
+          <div class="co">Chouksey Engineering College, Bilaspur (affiliated to Chhattisgarh Swami Vivekanand Technical University)</div>
         </article>
       </div>
     </div>
@@ -312,9 +393,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="svc">
         <div class="row rv"><span>01</span><h3>Websites &amp; Landing Pages</h3><p>Responsive, mobile-first pages from Figma or PSD, built for speed and conversions.</p></div>
         <div class="row rv"><span>02</span><h3>WordPress &amp; Custom Plugins</h3><p>Custom themes, Elementor builds, WooCommerce stores, custom-built plugins and SEO-ready structure.</p></div>
-        <div class="row rv"><span>03</span><h3>Shopify &amp; Wix</h3><p>Theme customization and store setup that looks sharp on every device.</p></div>
-        <div class="row rv"><span>04</span><h3>Frontend with React</h3><p>Interactive interfaces and API-connected apps with React and Next.js.</p></div>
-        <div class="row rv"><span>05</span><h3>Speed &amp; Maintenance</h3><p>Lighthouse tuning, bug fixes, migrations, DNS, hosting and SSL.</p></div>
+        <div class="row rv"><span>03</span><h3>Frontend with React</h3><p>Interactive, API-connected interfaces with React.js, Redux and TypeScript.</p></div>
+        <div class="row rv"><span>04</span><h3>Backend &amp; API Integration</h3><p>PHP and Node.js features with MySQL: REST APIs, forms, CRUD, CRMs and payment gateways.</p></div>
+        <div class="row rv"><span>05</span><h3>Shopify &amp; E-commerce</h3><p>Shopify and WooCommerce stores with catalog setup, payments and mobile-tested checkout.</p></div>
+        <div class="row rv"><span>06</span><h3>Speed &amp; Maintenance</h3><p>Lighthouse tuning, bug fixes, migrations, DNS, hosting and SSL.</p></div>
       </div>
     </div>
   </section>
@@ -329,7 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <button class="btn primary mag" id="copy">Copy email</button>
         <a class="btn mag" href="https://www.linkedin.com/in/vaishnavi-yadav18/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn mag" href="tel:+916267795187">+91 62677 95187</a>
-        <!-- Add your GitHub: <a class="btn mag" href="YOUR_GITHUB_URL" target="_blank" rel="noopener">GitHub ↗</a> -->
+        <a class="btn mag" href="https://github.com/yadavvaishnavi2017" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <p class="meta rv">Based in Bilaspur, Chhattisgarh, India · Available for remote &amp; on-site</p>
     </div>
@@ -337,14 +419,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="yr">2026</span> Vaishnavi Yadav</span><a href="#home">Back to top ↑</a></div>
+  <div class="wrap"><span>© <span id="yr">2026</span> Vaishnavi Yadav · Built with HTML, CSS &amp; vanilla JavaScript · Hosted on Netlify</span><a href="#home">Back to top ↑</a></div>
 </footer>
-<div id="toast">Email copied</div>
+<div id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script>
 (function(){
 "use strict";
-var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var =function(s,c)return(c||document).querySelector(s),$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 
@@ -352,7 +434,7 @@ var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 var work=[
  ["Food & Hospitality","Menus, brand presentation and enquiry flows that work on mobile.",[["Restro","https://restro.goseosmm.com/"],["Dosa Spot","https://dosaspot.com/"],["Spicy Feast","https://www.spicyfeast.ca/login"],["Kitchen Care","https://maaannapurnakitchencare.in/"]]],
  ["Education","School and institute sites that present courses and admissions clearly.",[["Education Portal","https://edu.goseosmm.com/"],["Shemford","https://shemford.goseosmm.com/"],["Shemford Biswan","https://shemfordbiswan.com/"],["GHSS Gothani","https://ghssgothani.in/"],["Quran Academy","https://quranacademy.in/"]]],
- ["eCommerce & Retail","Structured catalogues and conversion-focused product layouts.",[["Go Truly Nuts","https://gotrulynuts.com/"],["Fashion Mart Exports","https://fashionmartexports.com/"],["Grocery","http://grocery.goseosmm.com/"],["Fashion","https://fashion.goseosmm.com/"],["MJ Mangos","https://mjmangos.com/"]]],
+ ["eCommerce & Retail","Structured catalogues and conversion-focused product layouts.",[["Gud Grain","https://gudgrain.com/"],["Go Truly Nuts","https://gotrulynuts.com/"],["Fashion Mart Exports","https://fashionmartexports.com/"],["Grocery","http://grocery.goseosmm.com/"],["Fashion","https://fashion.goseosmm.com/"],["MJ Mangos","https://mjmangos.com/"]]],
  ["Real Estate","Property presentation, company profiles and lead generation.",[["SM Group","https://smgrouprealestate.in/"],["Make A Home","https://makeahomect.com/"],["Harikshit Associates","https://harikshitassociates.com/"],["GK Group","https://gkgroup.info/"]]],
  ["Healthcare & Wellness","Readable service pages that build professional trust.",[["Ayurved Care","https://ayurvedcare.in/"],["Dietson Bhadra","https://dietsonbhadra.in/"],["Dental Clinic","http://drdivyaperiodentalclinic.co.in/"]]],
  ["Agriculture & Farm","Brand storytelling for farms, produce and trading businesses.",[["Hyper Farms","https://hyperfarms.in/"],["Ramdev Trading","https://ramdevtradingcompany.in/"],["Gupta Enterprises","https://guptaenterprises.in/"]]],
@@ -362,48 +444,56 @@ var work=[
  ["Career Platform","Guidance, learning resources and opportunities in one place.",[["CareerGroww","https://careergroww.org/"]]]
 ];
 var skills=[
- ["Web Technologies",["HTML5","CSS3","JavaScript (ES6)","jQuery","JSON","Bootstrap","Figma (Workflows & Wireframing)","PSD to HTML"]],
- ["Frontend",["React.js","Next.js","AngularJS","Redux","TypeScript","Single Page Applications (SPA)","Handlebars","Webpack","CSS Preprocessing","Browser Developer Tools"]],
- ["Backend, APIs & Databases",["PHP","Node.js","MVC Architecture","CodeIgniter","REST APIs","API Integration","MySQL"]],
- ["CMS & eCommerce",["WordPress","Custom WordPress Plugins","WooCommerce","Elementor Pro","Shopify","Wix","Magento","Drupal","Joomla","OpenCart","Webflow","CMS Development"]],
- ["Quality Practices & Tools",["Git & GitHub","Version Control","Quality Testing / Assurance","Debugging","Cross-Browser Compatibility","Chrome DevTools","Lighthouse","GA4 / GTM / Meta Pixel","Domain & Hosting Configuration","AI Rank Lab"]],
- ["Gen AI & Orchestration",["ChatGPT","Claude","GitHub Copilot","Cursor","Lovable","Replit Agent","AI-Assisted Coding & Debugging","Prompt Engineering"]]
+ ["Frontend",["React.js","JavaScript (ES6+)","TypeScript","Redux","React Hooks","Context API","HTML5","CSS3","jQuery","AJAX","Bootstrap","Tailwind CSS","Responsive Web Design","Single Page Applications (SPA)"]],
+ ["Backend & Databases",["PHP","Node.js","Express.js","Laravel","CodeIgniter","MVC Architecture","RESTful APIs","JSON","JWT Authentication","MySQL"]],
+ ["CMS & E-commerce",["WordPress (Custom Themes & Plugins)","WooCommerce","Elementor","Shopify (Liquid)","Magento","Webflow","Wix"]],
+ ["Performance & SEO",["Core Web Vitals","Lighthouse","PageSpeed Insights","GTmetrix","Caching","Technical SEO","GA4","Google Tag Manager","Meta Pixel"]],
+ ["Tools & Practices",["Git","GitHub","npm","Webpack","Chrome DevTools","Figma","cPanel","Hosting & DNS","Agile/Scrum","Code Reviews","Cross-Browser Testing","Debugging"]],
+ ["AI-Assisted Development",["ChatGPT","Claude","GitHub Copilot","Cursor","Lovable","Prompt Engineering"]]
 ];
-var tech=["WordPress","Shopify","React","Next.js","JavaScript","WooCommerce","Wix","PHP","MySQL","Figma"];
+var tech=["React.js","JavaScript","TypeScript","WordPress","PHP","Node.js","MySQL","Shopify","WooCommerce","REST APIs"];
+
+/* escape text before it goes into innerHTML */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
 /* ---------- render ---------- */
 var grid=$("#grid");
 var html="";
 work.forEach(function(w,i){
-  html+='<article class="card rv" style="--d:'+((i%3)*.08)+'s"><span class="num">'+String(i+1).padStart(2,"0")+'</span><h3>'+w[0]+'</h3><p>'+w[1]+'</p><div class="chips">'+
-  w[2].map(function(l){return '<span>'+l[0]+'</span>'}).join("")+'</div></article>';
+  html+='<article class="card rv" style="--d:'+((i%3)*.08)+'s"><span class="num">'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(w[0])+'</h3><p>'+esc(w[1])+'</p><div class="chips">'+
+  w[2].map(function(l){
+    return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener" aria-label="'+esc(l[0])+' (opens live site in a new tab)">'+esc(l[0])+'</a>';
+  }).join("")+'</div></article>';
 });
 grid.innerHTML=html;
 
 $("#skillGrid").innerHTML=skills.map(function(s,i){
-  return '<div class="box rv" style="--d:'+(i*.07)+'s"><h3>'+s[0]+'</h3><div class="chips">'+s[1].map(function(x){return "<span>"+x+"</span>"}).join("")+"</div></div>";
+  return '<div class="box rv" style="--d:'+(i*.07)+'s"><h3>'+esc(s[0])+'</h3><div class="chips">'+s[1].map(function(x){return "<span>"+esc(x)+"</span>"}).join("")+"</div></div>";
 }).join("");
 
-var t=tech.map(function(x){return "<span>"+x+"</span>"}).join("");
+var t=tech.map(function(x){return "<span>"+esc(x)+"</span>"}).join("");
 $("#track").innerHTML=t+t;
 
-/* ---------- hero title split ---------- */
+/* ---------- hero title split (h1 keeps its aria-label; the animated words are hidden from screen readers) ---------- */
 (function(){
   var h=$("#title"),n=0,out="";
   Array.prototype.forEach.call(h.childNodes,function(node){
     if(node.nodeType===3){
-      node.textContent.trim().split(/\s+/).forEach(function(w){out+='<span class="w"><span style="--i:'+(n++)+'">'+w+'</span></span>'});
+      node.textContent.trim().split(/\s+/).forEach(function(w){if(w)out+='<span class="w"><span style="--i:'+(n++)+'">'+w+'</span></span>'});
     }else{
       out+='<span class="w"><span style="--i:'+(n++)+'"><em>'+node.textContent+'</em></span></span>';
     }
   });
-  h.innerHTML=out;
+  h.innerHTML='<span aria-hidden="true">'+out+'</span>';
 })();
 
-/* ---------- role rotator ---------- */
+/* ---------- role ---------- */
 (function(){
-  $("#role").textContent="WordPress, Shopify & React";
+  $("#role").textContent="React.js, WordPress, PHP & Shopify";
 })();
+
+/* counters: real number stays in the HTML as fallback; JS resets to 0 and counts up */
+if(!reduce){$$("[data-count]").forEach(function(el){el.textContent="0"+(el.dataset.suffix||"")})}
 
 /* ---------- reveal + counters (lazy, observer-driven) ---------- */
 function countUp(el){
@@ -431,7 +521,7 @@ var cio=new IntersectionObserver(function(es){
 $$(".hero-stats [data-count]").forEach(function(el){cio.observe(el)});
 
 /* ---------- scroll: progress bar, header hide, glow ---------- */
-var bar=$("#bar"),head=$("#top"),lastY=0,tick=false,half=0;
+var bar=("#bar"),head=("#top"),lastY=0,tick=false,half=0;
 addEventListener("resize",function(){half=0});
 function onScroll(){
   var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
@@ -439,8 +529,8 @@ function onScroll(){
   head.classList.toggle("scrolled",y>20);
   var d=y-lastY;
   if(y<120||$("#links").classList.contains("open")){head.classList.remove("hide");lastY=y}
-  else if(d>10){head.classList.add("hide");lastY=y}      /* neeche scroll = hide */
-  else if(d<-10){head.classList.remove("hide");lastY=y}  /* upar scroll = show */
+  else if(d>10){head.classList.add("hide");lastY=y}      /* scroll down = hide */
+  else if(d<-10){head.classList.remove("hide");lastY=y}  /* scroll up = show */
   tick=false;
 }
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
@@ -503,3 +593,5 @@ $("#yr").textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
+
+
